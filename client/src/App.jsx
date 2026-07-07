@@ -15,12 +15,14 @@ import ShopMateChatbot from './components/ShopMateChatbot';
 import Logout from './pages/Logout';
 import Registerpage from './pages/Registerpage';
 import Loginpage from './pages/LoginPage';
-
+import ForgotPassword from './pages/ForgotPassword';
+import BlogAdmin from './pages/BlogAdmin';
+import BlogReview from './pages/BlogReview';
 
 // Wraps layout so we can use useLocation inside Router
 function AppLayout() {
     const location = useLocation();
-    const hideNav = location.pathname === '/login' || location.pathname === '/register' 
+    const hideNav = location.pathname === '/login' || location.pathname === '/register' || location.pathname==='/forgot-password'
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: '#f9fafb' }}>
@@ -32,6 +34,7 @@ function AppLayout() {
                 <Route path="/login" element={<Loginpage />} />
                 <Route path="/register" element={<Registerpage />} />
                 <Route path="/logout" element={<Logout />} />
+                <Route path="/forgot-password" element = {<ForgotPassword />} />
 
                 {/* Protected: any logged-in user (admin or user) */}
                 <Route path="/home" element={
@@ -61,6 +64,16 @@ function AppLayout() {
                 <Route path="/admin" element={
                     <ProtectedRoute role="admin">
                         <AdminDashboard />
+                    </ProtectedRoute>
+                } />
+                <Route path="/admin/blogs" element={
+                    <ProtectedRoute role="admin">
+                        <BlogAdmin />
+                    </ProtectedRoute>
+                } />
+                <Route path="/admin/blogs/:id/review" element={
+                    <ProtectedRoute role="admin">
+                        <BlogReview />
                     </ProtectedRoute>
                 } />
               

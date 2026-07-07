@@ -83,6 +83,13 @@ const Loginpage = () => {
             />
           </div>
 
+          <div style = {styles.forgotPassword}>
+            <Link to = "/forgot-password" style={styles.forgotLink}>
+                Forgot Password?
+            </Link>
+
+          </div>
+
           <button type="submit" disabled={loading} style={styles.button}>
             {loading ? "Signing in..." : "Sign In"}
           </button>
